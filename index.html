@@ -1,4 +1,4 @@
-<head>
+<!-- <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Input Validation</title>
@@ -26,4 +26,96 @@
         <label for="myInput">Enter something:</label>
         <input type="text" id="myInput" name="myInput">
         <button type="submit">Submit</button>
-    </form>
+    </form> -->
+	
+<!-- 	<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Generator</title>
+    <script>
+        function showRandomNumber() {
+            // Generate a random number between 1 and 10
+            let randomNumber = Math.floor(Math.random() * 10) + 1;
+            // Display the random number in the HTML element with id "randomNumberDisplay"
+            document.getElementById("randomNumberDisplay").innerText = randomNumber;
+        }
+    </script>
+</head>
+<body>
+    <h1>Random Number Generator</h1>
+    <button onclick="showRandomNumber()">Generate Random Number</button>
+    <p>Random Number: <span id="randomNumberDisplay"></span></p>
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Random Number File</title>
+    <script>
+        function downloadRandomNumberFile() {
+            // Generate a random number between 1 and 10
+            let randomNumber = Math.floor(Math.random() * 3) + 1;
+            // Create the file name
+            let fileName = "input" + randomNumber + ".txt";
+            // Create the file content
+            //let fileContent = "This is the content of the file with random number: " + randomNumber;
+            // Create a blob with the file content
+            let blob = new Blob([fileContent], { type: "text/plain" });
+            // Create a link element
+            let link = document.createElement("a");
+            // Set the download attribute with the file name
+            link.download = fileName;
+            // Create a URL for the blob and set it as the href attribute
+            link.href = window.URL.createObjectURL(blob);
+            // Append the link to the body
+            document.body.appendChild(link);
+            // Programmatically click the link to trigger the download
+            link.click();
+            // Remove the link from the document
+            document.body.removeChild(link);
+        }
+    </script>
+</head>
+<body>
+    <h1>Download Random Number File</h1>
+    <button onclick="downloadRandomNumberFile()">Generate and Download File</button>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download File</title>
+    <script>
+        function downloadFile() {
+            // Path to the file in the folder
+            let randomNumber = Math.floor(Math.random() * 3) + 1;
+            // Create the file name
+            let fileName = "input" + randomNumber + ".txt";
+            // Create a link element
+            let link = document.createElement("a");
+            // Set the download attribute with the file name
+            link.download = fileName.split('/').pop();
+            // Set the href attribute to the file path
+            link.href = fileName;
+            // Append the link to the body
+            document.body.appendChild(link);
+            // Programmatically click the link to trigger the download
+            link.click();
+            // Remove the link from the document
+            document.body.removeChild(link);
+        }
+    </script>
+</head>
+<body>
+    <h1>Download File</h1>
+    <button onclick="downloadFile()">Download File</button>
+</body>
+</html>
