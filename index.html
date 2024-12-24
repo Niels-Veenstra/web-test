@@ -1,1 +1,29 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Validation</title>
+    <script>
+        function validateInput() {
+            var input = document.getElementById("myInput").value;
+            if (input === "correct") {
+                window.location.href = "page1.html";
+            } else {
+                window.location.href = "page2.html";
+            }
+            return false; // Prevent form submission
+        }
+    </script>
+</head>
+
+
 <h1>Hello</h1>
+<label for="fname">First name:</label>
+  <input type="text" id="fname" name="fname"><br><br>
+   <input type="submit" value="Submit">
+   
+   
+   <form onsubmit="return validateInput()">
+        <label for="myInput">Enter something:</label>
+        <input type="text" id="myInput" name="myInput">
+        <button type="submit">Submit</button>
+    </form>
