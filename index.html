@@ -4,24 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Programeer cache</title>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    Welkom op de site van deze puzzelcache. Hier kan je de puzzel input downloaden, en het antwoord controleren. 
-    
+    Welkom op de site van deze puzzelcache. Hier kan je de puzzel input krijgen, en het antwoord controleren.
+
     <h1>Puzzel input</h1>
-    Voor een random puzzel input, klik op de download knop.
-    <button onclick="downloadFile()">Download File</button>
-    
-    <h2>Puzzel antwoord</h2>  
-   
-   <form onsubmit="return validateInput()">
-        <label for="inputNr">Input Nr.:</label>
-        <input type="text" id="inputNr" name="inputNr"><br>
-		<label for="answer">Puzzel antwoord:</label>
+    <p>Jouw random input is <span id="puzzel_input"></span>.</p>
+
+    <p>testmode output <span id="output"></span>.</p>
+
+    <h2>Puzzel antwoord</h2>
+
+    <form onsubmit="return validateInput()">
+        <!--<label for="inputNr">Input Nr.:</label>
+        <input type="text" id="inputNr" name="inputNr"><br>-->
+        <label for="answer">Puzzel antwoord:</label>
         <input type="text" id="answer" name="answer"><br>
         <button type="submit">Submit</button>
-    </form> 
-    
+    </form>
+
+    <!--<h1>Display Value</h1>
+    <button onclick="showValue()">Show Value</button>
+    <p id="output"></p>-->
+    <!--<h1>Display Value</h1>
+    <button onclick="showValue2()">Show Value</button>
+    <p id="output2"></p>-->
+
+
 </body>
 </html>
