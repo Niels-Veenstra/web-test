@@ -1,36 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Programeer cache</title>
-    <script src="script.js" defer></script>
+    <meta name="theme-color" content="#244b35">
+    <title>Siberiehike - puzzelroute</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, sans-serif;
+            color: #203126;
+            background: #f2f5ef;
+        }
+
+        body {
+            box-sizing: border-box;
+            max-width: 38rem;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        main {
+            margin-top: 8vh;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 0.5rem 1.5rem #20312618;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #244b35;
+        }
+
+        .instruction {
+            padding: 1rem;
+            border-left: 0.3rem solid #6c985e;
+            background: #f2f5ef;
+            line-height: 1.6;
+        }
+
+        label,
+        input,
+        button {
+            font: inherit;
+        }
+
+        label {
+            display: block;
+            margin: 1.5rem 0 0.5rem;
+            font-weight: 600;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #87958a;
+            border-radius: 0.4rem;
+        }
+
+        button {
+            margin-top: 1rem;
+            padding: 0.75rem 1.25rem;
+            border: 0;
+            border-radius: 0.4rem;
+            color: #fff;
+            background: #244b35;
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #8bae76;
+            outline-offset: 2px;
+        }
+
+        .error {
+            color: #a32121;
+        }
+    </style>
 </head>
 <body>
-    Welkom op de site van deze puzzelcache. Hier kan je de puzzel input krijgen, en het antwoord controleren.
+    <main>
+        <p id="welcome">Gefeliciteerd met het oplossen van de puzzel! Volg de aanwijzing naar het volgende punt.</p>
+        <section id="waypoint" aria-live="polite"></section>
+    </main>
 
-    <h1>Puzzel input</h1>
-    <p>Jouw random input is <span id="puzzel_input"></span>.</p>
+    <script>
+        const waypoints = [
+            {
+                code: "99",
+                question: "Welke gemeente zie je hier?",
+                answers: ["ede"],
+                instruction: "Loop 830 meter in richting 20.5°."
+            },
+            {
+                code: "70",
+                question: "Wanneer ben je?",
+                answers: ["ijstijd"],
+                instruction: "Loop 331 meter in richting 357°."
+            },
+            {
+                code: "77",
+                question: "Hoeveel dieren kom je tegen?",
+                answers: ["4"],
+                instruction: "Loop rechtdoor en ga de trap op. Tel het aantal treden en onthoud dit goed!"
+            },
+            {
+                code: "31",
+                question: "Welk wandelknooppunt is dit?",
+                answers: ["82", "32"],
+                instruction: "Ga naar coördinaat N52.100483°, E5.659281°."
+            },
+            {
+                code: "16",
+                question: "Wat is dit grote stalen ding?",
+                answers: ["hoogspanningsmast", "mast", "stroomkabel", "kabel"],
+                instruction: "Ga oostwaarts tot je aluminium en staal ziet."
+            },
+            {
+                code: "81",
+                question: "Welk materiaal loop je op? Lekker ploeteren!",
+                answers: ["zand", "zandverstuiving", "zandverstuivingen", "zandpad"],
+                instruction: "Ga naar coördinaat N52.099457°, E5.679863°."
+            },
+            {
+                code: "29",
+                question: "… is het eindpunt nog? <br>(Hint: Kijk goed om je heen!)",
+                answers: ["hoeverweg"],
+                instruction: "Ga naar coördinaat N52.110339°, E5.694591°."
+            },
+            {
+                code: "71",
+                question: "Welke bushalte is hier?",
+                answers: ["roekelseweg"],
+                instruction: "Zeg ik niet, maar je bent over de helft! :) <br>Let op, er kunnen hier auto's rijden. <br>Ga oostwaarts tot het einde van de Vijfsprongweg. Sla linksaf bij de bushalte (goed opletten!)."
+            },
+            {
+                code: "13",
+                question: "Welke supermarkt is dit?",
+                answers: ["ah", "albert heijn"],
+                instruction: "Busje komt zo (waarschijnlijk niet)! <br>Toch maar hobbelen? Ga dan noordoostwaarts naar de supermarkt bij de rotonde.<br>Ps. Mocht je echt met de bus gaan, mag je zwak genoemd worden. ;)"
+            },
+            {
+                code: "28",
+                question: null,
+                answers: [],
+                instruction: "Gefeliciteerd! Je hebt siberiehike 2026 overleefd!"
+            }
+        ];
 
-    <p>testmode output <span id="output"></span>.</p>
+        const params = new URLSearchParams(window.location.search);
+        const requestedCode = params.get("punt");
+        const requestedIndex = waypoints.findIndex((waypoint) => waypoint.code === requestedCode);
+        const currentWaypoint = requestedIndex === -1 ? 0 : requestedIndex;
+        const container = document.getElementById("waypoint");
+        const welcome = document.getElementById("welcome");
 
-    <h2>Puzzel antwoord</h2>
+        function renderWaypoint(index) {
+            const waypoint = waypoints[index];
+            if (!waypoint.question) {
+                welcome.textContent = null;
+                container.innerHTML = `
+                    <h1>Het eindpunt</h1>
+                    <p class="instruction">${waypoint.instruction}</p>
+                `;
+                return;
+            }
 
-    <form onsubmit="return validateInput()">
-        <!--<label for="inputNr">Input Nr.:</label>
-        <input type="text" id="inputNr" name="inputNr"><br>-->
-        <label for="answer">Puzzel antwoord:</label>
-        <input type="text" id="answer" name="answer"><br>
-        <button type="submit">Submit</button>
-    </form>
+            container.innerHTML = `
+                <h1>Tussenpunt ${index + 1}</h1>
+                <p class="instruction">${waypoint.instruction}</p>
+                <form id="answer-form">
+                    <h2>${waypoint.question}</h2>
+                    <label for="answer">Jouw antwoord</label>
+                    <input id="answer" name="answer" type="text" autocomplete="off" required>
+                    <button type="submit">Controleer antwoord</button>
+                    <p id="feedback" class="error" role="alert" hidden>Dat antwoord klopt niet. Probeer het nog eens.</p>
+                </form>
+            `;
 
-    <!--<h1>Display Value</h1>
-    <button onclick="showValue()">Show Value</button>
-    <p id="output"></p>-->
-    <!--<h1>Display Value</h1>
-    <button onclick="showValue2()">Show Value</button>
-    <p id="output2"></p>-->
+            const form = document.getElementById("answer-form");
+            const answerInput = document.getElementById("answer");
+            const feedback = document.getElementById("feedback");
 
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const answer = answerInput.value.trim().toLocaleLowerCase("nl");
 
+                if (!waypoint.answers.includes(answer)) {
+                    feedback.hidden = false;
+                    answerInput.focus();
+                    return;
+                }
+
+                const nextWaypoint = waypoints[index + 1];
+                window.location.search = `?punt=${nextWaypoint.code}`;
+            });
+        }
+
+        renderWaypoint(currentWaypoint);
+    </script>
 </body>
 </html>
