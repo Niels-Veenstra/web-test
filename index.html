@@ -202,7 +202,30 @@
             });
         }
 
-        renderWaypoint(currentWaypoint);
+        function renderInvalidCode() {
+            welcome.textContent = "";
+
+            const heading = document.createElement("h1");
+            heading.textContent = "Niet valsspelen :(";
+
+            const link = document.createElement("a");
+            link.textContent = "Ga terug naar de vorige pagina";
+            link.href = "./index.html";
+            link.addEventListener("click", (event) => {
+                if (window.history.length > 1) {
+                    event.preventDefault();
+                    window.history.back();
+                }
+            });
+
+            container.replaceChildren(heading, link);
+        }
+
+        if (requestedCode !== null && requestedIndex === -1) {
+            renderInvalidCode();
+        } else {
+            renderWaypoint(currentWaypoint);
+        }
     </script>
 </body>
 </html>
